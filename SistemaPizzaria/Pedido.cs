@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -88,6 +89,54 @@ namespace SistemaPizzaria
             chkCatupiry.Checked = false;
             chkCebola.Checked = false;
             chkTempero.Checked = false;
+        }
+
+        private void btnSalvar_Click(object sender, EventArgs e)
+        {
+            //verificar os campos
+            if (txtValorPizza.Text == "")
+            {
+                MessageBox.Show("Campo Obrigatorio");
+                txtValorPizza.Focus();
+            }
+            else if (txtValorOpcionais.Text == "")
+            {
+                MessageBox.Show("Campo Obrigatorio");
+                txtValorOpcionais.Focus();
+            }
+            else if (txtValorPagar.Text == "")
+            {
+                MessageBox.Show("Campo Obrigatorio");
+                txtValorPagar.Focus();
+            }
+            else
+            {
+                //tratamento de erros
+                try
+                {
+                    //Inserindo Dados no Banco de dados
+                    string sql = "insert into tbpedido(tipoPizza,valorPizza,valorOpcao,valorTotal) values(@pizza,@vpizza,@vopcao,@total)";
+                    MySqlCommand cmd = new MySqlCommand(sql, con.ConnectarBD());
+                    cmd.Parameters.Add("@pizza", MySqlDbType.Text).Value = cmbTamanhoPizza.Text;
+                    cmd.Parameters.Add("@vpizza", MySqlDbType.Text).Value = txtValorPizza.Text;
+                    cmd.Parameters.Add("@vopcao", MySqlDbType.Text).Value = txtValorOpcionais.Text;
+                    cmd.Parameters.Add("@total", MySqlDbType.Text).Value = txtValorPagar.Text;
+                    cmd.ExecuteNonQuery();
+
+                    MessageBox.Show("Boa fio, tudo nos conformes!!!");
+                    cmbTamanhoPizza.Text = "";
+                    txtValorPizza.Text = "";
+                    txtValorOpcionais.Text = "";
+                    txtValorPagar.Text = "";
+                    cmbTamanhoPizza.Focus();
+                    con.DesConnectarBD();
+                }
+
+                catch(Exception erro)
+                {
+                    MessageBox.Show(erro.Message);
+                }
+            }
         }
     }
 }
