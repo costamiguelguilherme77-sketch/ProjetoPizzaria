@@ -108,6 +108,7 @@
             this.grpOpcionais.TabIndex = 5;
             this.grpOpcionais.TabStop = false;
             this.grpOpcionais.Text = "ESCOLHAS OPCIONAIS";
+            this.grpOpcionais.Enter += new System.EventHandler(this.grpOpcionais_Enter);
             // 
             // chkTempero
             // 
